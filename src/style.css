@@ -1,3 +1,5 @@
+@import url("https://cdn.atmus.dev.br/assets/icons/all.min.css");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -83,18 +85,18 @@ body,
 
 body {
   font-weight: 300;
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+  color: rgb(255 255 255);
 }
 
 .scrollbar-hide {
   scrollbar-width: none;
 }
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-/* Fade simples (overlays/troca de rota) */
+/* Fundo decorativo (Scribble + shadow-circle) */
 .fade-enter-active,
 .fade-leave-active {
   transition-property: opacity;
@@ -106,72 +108,20 @@ body {
   opacity: 0;
 }
 
-/* Dropdown / lista (vem de baixo) */
-.fade-down-enter-active,
-.fade-down-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.15s;
-}
-.fade-down-enter-from,
-.fade-down-leave-to {
-  --tw-translate-y: 0.5rem;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  opacity: 0;
-}
-
-/* Zoom (modais Popup/Dialog) */
-.zoom-enter-active,
-.zoom-leave-active {
+/* Painel principal (entra pela esquerda) */
+.fade-left-enter-active,
+.fade-left-leave-active {
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 0.5s;
-  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
-.zoom-enter-from,
-.zoom-leave-to {
-  --tw-scale-x: 0;
-  --tw-scale-y: 0;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  opacity: 0;
-}
-
-/* Painel compacto (entra pela esquerda) */
-.slide-left-enter-active,
-.slide-left-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.35s;
-}
-.slide-left-enter-from,
-.slide-left-leave-to {
+.fade-left-enter-from,
+.fade-left-leave-to {
+  /* Mexe só no X (via variável do Tailwind) para preservar o translateY(-50%)
+       do `-translate-y-1/2` — senão a entrada vira diagonal. */
   --tw-translate-x: -100%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y))
     rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
     scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   opacity: 0;
-}
-
-/* TransitionGroup das notificações (toasts) */
-.top-center-move,
-.top-center-enter-active,
-.top-center-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.3s;
-}
-.top-center-enter-from,
-.top-center-leave-to {
-  --tw-translate-y: -100%;
-  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
-    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
-    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-  opacity: 0;
-}
-.top-center-leave-active {
-  position: absolute;
 }

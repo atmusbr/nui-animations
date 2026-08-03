@@ -6,7 +6,7 @@ import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
   const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
-  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-blur.jpg";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background.jpg";
   const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   if (typeof window.GetParentResourceName !== "function") {
